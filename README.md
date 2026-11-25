@@ -85,12 +85,8 @@ import { VaporOverlay } from 'vue-vapor-overlay'
 
 <template>
   <section class="relative">
-    <div class="mb-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-      <SlideCard
-        v-for="(slide, index) in sortedSlides"
-        :key="index"
-        :slide-card="slide"
-      />
+    <div class="grid">
+      <!-- カードなど -->
     </div>
     <VaporOverlay />
   </section>
@@ -109,19 +105,19 @@ import { VaporOverlay } from 'vue-vapor-overlay'
 
 ## Props
 
-| Prop | 型 | 既定値 | 説明 |
-| --- | --- | --- | --- |
-| `mode` | `'parent' \| 'viewport'` | `'parent'` | `parent` は位置指定された親を埋める。`viewport` は画面全体に固定する |
-| `density` | `number` | `1` | 面積に対する粒子の量。`0` で消える。`1` が標準。`4` を超える値は丸められる |
-| `opacity` | `number` | `0.85` | オーバーレイ全体の不透明度（0–1） |
-| `speed` | `number` | `1` | 流れる速さの倍率。`0` でその場に留まる |
-| `color` | `string` | `'#e7eef6'` | 湯気の色。CSS カラーなら何でもよい |
-| `direction` | `'up' \| 'down' \| 'left' \| 'right'` | `'up'` | 流れる向き |
-| `drift` | `number` | `64` | 横揺れの幅（px） |
-| `blur` | `number` | `2` | 追加の CSS ぼかし（px）。粒子自体もすでに柔らかい |
-| `paused` | `boolean` | `false` | 今のフレームで止める |
-| `zIndex` | `number \| string` | `1` | 重ね順 |
-| `ignoreReducedMotion` | `boolean` | `false` | `true` にすると reduced motion でも動かす |
+| Prop                  | 型                                    | 既定値      | 説明                                                                       |
+| --------------------- | ------------------------------------- | ----------- | -------------------------------------------------------------------------- |
+| `mode`                | `'parent' \| 'viewport'`              | `'parent'`  | `parent` は位置指定された親を埋める。`viewport` は画面全体に固定する       |
+| `density`             | `number`                              | `1`         | 面積に対する粒子の量。`0` で消える。`1` が標準。`4` を超える値は丸められる |
+| `opacity`             | `number`                              | `0.85`      | オーバーレイ全体の不透明度（0–1）                                          |
+| `speed`               | `number`                              | `1`         | 流れる速さの倍率。`0` でその場に留まる                                     |
+| `color`               | `string`                              | `'#e7eef6'` | 湯気の色。CSS カラーなら何でもよい                                         |
+| `direction`           | `'up' \| 'down' \| 'left' \| 'right'` | `'up'`      | 流れる向き                                                                 |
+| `drift`               | `number`                              | `64`        | 横揺れの幅（px）                                                           |
+| `blur`                | `number`                              | `2`         | 追加の CSS ぼかし（px）。粒子自体もすでに柔らかい                          |
+| `paused`              | `boolean`                             | `false`     | 今のフレームで止める                                                       |
+| `zIndex`              | `number \| string`                    | `1`         | 重ね順                                                                     |
+| `ignoreReducedMotion` | `boolean`                             | `false`     | `true` にすると reduced motion でも動かす                                  |
 
 `prefers-reduced-motion: reduce` のときはアニメーションせず、静止した霧を 1 枚描いて止めます。タブが隠れているあいだ、およびオーバーレイが画面外のあいだは描画ループを止めます。大きさは `ResizeObserver` で追います。
 
@@ -132,13 +128,12 @@ import { VaporOverlay } from 'vue-vapor-overlay'
 ```bash
 npm install
 npm run dev
-npm run typecheck
-npm run lint
+npm run check
 npm run build
 npm run smoke
 ```
 
-`npm run dev` はカードグリッドの上に湯気を乗せたデモを開きます。Node 20.19 以上、または 22.12 以上が必要です（Vite 8 の要件）。
+開発ツールは Vite+（`vp`）です。`npm run dev` はサンプルカードの上に湯気を乗せたデモを開きます。`npm run check` は整形・lint・型チェックです。Node.js は 26 系（`.node-version` は 26.13.1）を使います。
 
 ## English
 
@@ -173,21 +168,21 @@ import { VaporOverlay } from 'vue-vapor-overlay'
 
 It is SSR-safe in Nuxt: nothing reads `window` or `document` during setup. Animation starts in `onMounted` and the animation frame, resize observer, intersection observer, and media listeners are removed on unmount. Wrap it in `<ClientOnly>` only if you would rather not render the empty shell on the server. `prefers-reduced-motion: reduce` draws one static frame. The loop also pauses while the tab is hidden or the overlay is off screen.
 
-| Prop | Type | Default | |
-| --- | --- | --- | --- |
-| `mode` | `'parent' \| 'viewport'` | `'parent'` | Fill the positioned parent, or the viewport |
-| `density` | `number` | `1` | Particle amount. `0` hides it |
-| `opacity` | `number` | `0.85` | Overlay opacity, 0–1 |
-| `speed` | `number` | `1` | Travel-speed multiplier |
-| `color` | `string` | `'#e7eef6'` | Any CSS color |
-| `direction` | `'up' \| 'down' \| 'left' \| 'right'` | `'up'` | Travel direction |
-| `drift` | `number` | `64` | Lateral sway in pixels |
-| `blur` | `number` | `2` | Extra CSS blur in pixels |
-| `paused` | `boolean` | `false` | Freeze the current frame |
-| `zIndex` | `number \| string` | `1` | Stacking order |
-| `ignoreReducedMotion` | `boolean` | `false` | Animate even when reduced motion is requested |
+| Prop                  | Type                                  | Default     |                                               |
+| --------------------- | ------------------------------------- | ----------- | --------------------------------------------- |
+| `mode`                | `'parent' \| 'viewport'`              | `'parent'`  | Fill the positioned parent, or the viewport   |
+| `density`             | `number`                              | `1`         | Particle amount. `0` hides it                 |
+| `opacity`             | `number`                              | `0.85`      | Overlay opacity, 0–1                          |
+| `speed`               | `number`                              | `1`         | Travel-speed multiplier                       |
+| `color`               | `string`                              | `'#e7eef6'` | Any CSS color                                 |
+| `direction`           | `'up' \| 'down' \| 'left' \| 'right'` | `'up'`      | Travel direction                              |
+| `drift`               | `number`                              | `64`        | Lateral sway in pixels                        |
+| `blur`                | `number`                              | `2`         | Extra CSS blur in pixels                      |
+| `paused`              | `boolean`                             | `false`     | Freeze the current frame                      |
+| `zIndex`              | `number \| string`                    | `1`         | Stacking order                                |
+| `ignoreReducedMotion` | `boolean`                             | `false`     | Animate even when reduced motion is requested |
 
-`npm run dev` opens a playground with a card grid under the mist.
+Development uses Vite+ (`vp`). `npm run dev` opens a playground with placeholder cards under the mist. `npm run check` formats, lints, and typechecks. Use Node.js 26 (`.node-version` is 26.13.1).
 
 ## License
 

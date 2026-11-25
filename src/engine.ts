@@ -149,7 +149,8 @@ export function drawScene(puffs: Puff[], scene: Scene, random: () => number): vo
       puff.across * 1.8 + puff.seed * 0.013,
       puff.along * 1.4 + scene.time * 0.05,
     )
-    const sway = Math.sin(scene.time * puff.swayHz * Math.PI * 2 + puff.phase) * puff.swayAmp * scene.drift
+    const sway =
+      Math.sin(scene.time * puff.swayHz * Math.PI * 2 + puff.phase) * puff.swayAmp * scene.drift
     const across = puff.across * acrossLength + sway + (turbAcross - 0.5) * scene.drift * 1.4
     const travel = alongLength + shortSide * puff.sizeRatio
     const along = -shortSide * 0.12 + puff.along * travel + (turbAlong - 0.5) * scene.drift * 0.45

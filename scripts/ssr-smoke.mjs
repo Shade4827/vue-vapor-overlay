@@ -6,21 +6,26 @@ if (typeof window !== 'undefined' || typeof document !== 'undefined') {
   throw new Error('SSR smoke must run without a DOM')
 }
 
-const html = await renderToString(createSSRApp({
-  render: () => h('section', { style: 'position: relative; height: 240px' }, [
-    h(VaporOverlay, {
-      mode: 'parent',
-      density: 1.2,
-      opacity: 0.4,
-      color: '#ffffff',
-      direction: 'up',
-    }),
-  ]),
-}))
+const html = await renderToString(
+  createSSRApp({
+    render: () =>
+      h('section', { style: 'position: relative; height: 240px' }, [
+        h(VaporOverlay, {
+          mode: 'parent',
+          density: 1.2,
+          opacity: 0.4,
+          color: '#ffffff',
+          direction: 'up',
+        }),
+      ]),
+  }),
+)
 
-const fixed = await renderToString(createSSRApp({
-  render: () => h(VaporOverlay, { mode: 'viewport' }),
-}))
+const fixed = await renderToString(
+  createSSRApp({
+    render: () => h(VaporOverlay, { mode: 'viewport' }),
+  }),
+)
 
 function assertIncludes(source, needle, label) {
   const compact = source.replace(/\s*:\s*/g, ':')

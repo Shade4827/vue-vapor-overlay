@@ -22,7 +22,9 @@ body,
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Noto Sans CJK JP", Meiryo, system-ui, sans-serif;
+  font-family:
+    'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Noto Sans CJK JP', Meiryo,
+    system-ui, sans-serif;
 }
 
 button,
@@ -145,7 +147,7 @@ select {
   gap: 0.5rem;
 }
 
-.controls input[type="range"] {
+.controls input[type='range'] {
   width: 100%;
   accent-color: #d7e4f2;
 }
@@ -166,7 +168,7 @@ select {
   cursor: pointer;
 }
 
-.toggles button[aria-pressed="true"] {
+.toggles button[aria-pressed='true'] {
   background: #f2f2f2;
   color: #1b1b1b;
 }

@@ -1,18 +1,8 @@
 <script setup lang="ts">
 // Name is a joke on Vue Vapor Mode; this overlay is ordinary steam and is not Vapor Mode.
-import {
-  computed,
-  onMounted,
-  onUnmounted,
-  ref,
-  watch,
-} from 'vue'
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import type { CSSProperties } from 'vue'
-import {
-  drawScene,
-  syncPuffCount,
-  targetCount,
-} from './engine'
+import { drawScene, syncPuffCount, targetCount } from './engine'
 import type { Puff, Scene } from './engine'
 import { makePuffSprite } from './sprite'
 import type { VaporOverlayProps } from './types'
@@ -151,21 +141,25 @@ function rebuildSprite(): void {
   sprite = makePuffSprite(props.color)
 }
 
-watch(() => props.color, () => {
-  rebuildSprite()
-  if (!running) render(true, 0)
-})
+watch(
+  () => props.color,
+  () => {
+    rebuildSprite()
+    if (!running) render(true, 0)
+  },
+)
 
 watch(
-  () => [
-    props.density,
-    props.speed,
-    props.drift,
-    props.direction,
-    props.paused,
-    props.ignoreReducedMotion,
-    props.mode,
-  ] as const,
+  () =>
+    [
+      props.density,
+      props.speed,
+      props.drift,
+      props.direction,
+      props.paused,
+      props.ignoreReducedMotion,
+      props.mode,
+    ] as const,
   () => {
     if (!running) render(motionFrozen(), 0)
     syncLoop()
@@ -224,12 +218,7 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div
-    ref="rootEl"
-    data-vapor-overlay
-    aria-hidden="true"
-    :style="rootStyle"
-  >
+  <div ref="rootEl" data-vapor-overlay aria-hidden="true" :style="rootStyle">
     <canvas
       ref="canvasEl"
       aria-hidden="true"
