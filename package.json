@@ -1,7 +1,7 @@
 {
   "name": "vue-vapor-overlay",
   "version": "0.1.0",
-  "description": "Vue 3 overlay of drifting steam and mist. The name jokes about Vue Vapor Mode; the component does not implement it.",
+  "description": "Vue 3 overlay of drifting steam and mist. The default entry is a normal component; vue-vapor-overlay/vapor is the Vue 3.6 Vapor Mode build.",
   "keywords": [
     "canvas",
     "mist",
@@ -9,6 +9,7 @@
     "overlay",
     "steam",
     "vapor",
+    "vapor-mode",
     "vue",
     "vue3"
   ],
@@ -37,11 +38,17 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/vue-vapor-overlay.js",
       "default": "./dist/vue-vapor-overlay.js"
+    },
+    "./vapor": {
+      "types": "./dist/vapor.d.ts",
+      "import": "./dist/vapor.js",
+      "default": "./dist/vapor.js"
     }
   },
   "scripts": {
     "dev": "vp dev --config vite.demo.config.ts",
-    "build": "vp build && vue-tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "dev:vapor": "vp dev --config vite.vapor-demo.config.ts",
+    "build": "node scripts/build.mjs",
     "prepare": "node scripts/prepare.mjs",
     "typecheck": "vue-tsc --noEmit -p tsconfig.json",
     "lint": "vp lint .",
@@ -53,15 +60,15 @@
   "devDependencies": {
     "@types/node": "^22.19.1",
     "@vitejs/plugin-vue": "^6.0.11",
-    "@vue/server-renderer": "^3.5.46",
+    "@vue/server-renderer": "3.6.0-rc.16",
     "typescript": "~5.9.3",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001",
     "vite-plus": "1.8.0",
-    "vue": "^3.5.46",
+    "vue": "3.6.0-rc.16",
     "vue-tsc": "^3.3.14"
   },
   "peerDependencies": {
-    "vue": "^3.4.0"
+    "vue": "^3.4.0 || ^3.6.0-0"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"

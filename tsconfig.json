@@ -22,7 +22,10 @@
     "src/**/*.vue",
     "demo/**/*.ts",
     "demo/**/*.vue",
+    "demo-vapor/**/*.ts",
+    "demo-vapor/**/*.vue",
     "vite.config.ts",
-    "vite.demo.config.ts"
+    "vite.demo.config.ts",
+    "vite.vapor-demo.config.ts"
   ]
 }

@@ -2,22 +2,8 @@
 import { ref } from 'vue'
 import { VaporOverlay } from '../src'
 import type { VaporDirection, VaporMode } from '../src'
-
-interface Card {
-  title: string
-  date: string
-  a: string
-  b: string
-}
-
-const cards: Card[] = [
-  { title: 'サンプル 1', date: '2026.01', a: '#6d5b4b', b: '#1c1917' },
-  { title: 'サンプル 2', date: '2026.02', a: '#3d5a4c', b: '#14201b' },
-  { title: 'サンプル 3', date: '2026.03', a: '#4d6275', b: '#161d24' },
-  { title: 'サンプル 4', date: '2026.04', a: '#6a4a58', b: '#21161c' },
-  { title: 'サンプル 5', date: '2026.05', a: '#3f5c4a', b: '#121a16' },
-  { title: 'サンプル 6', date: '2026.06', a: '#5c6570', b: '#1a1d21' },
-]
+import { VaporOverlay as VaporOverlayVapor } from '../src/vapor'
+import { demoCards } from './cards'
 
 const mode = ref<VaporMode>('parent')
 const direction = ref<VaporDirection>('up')
@@ -29,6 +15,7 @@ const blur = ref(2)
 const color = ref('#e7eef6')
 const paused = ref(false)
 const active = ref<number | null>(null)
+const build = ref<'standard' | 'vapor'>(location.hash === '#vapor' ? 'vapor' : 'standard')
 
 const presets = [
   { name: '白', value: '#e7eef6' },
@@ -46,7 +33,8 @@ function selectCard(index: number): void {
     <header class="header">
       <h1>vue-vapor-overlay</h1>
       <p>
-        カードの上を立ち上る湯気です。オーバーレイはクリックを受け取らないので、カードはそのまま選べます。
+        カードの上を立ち上る湯気です。オーバーレイはクリックを受け取らないので、カードはそのまま選べます。右の「実装」で通常の
+        Vue と Vapor Mode を切り替えられます。
       </p>
     </header>
 
@@ -55,7 +43,7 @@ function selectCard(index: number): void {
         <section class="stage">
           <div class="grid">
             <button
-              v-for="(card, index) in cards"
+              v-for="(card, index) in demoCards"
               :key="card.title"
               type="button"
               class="card"
@@ -70,6 +58,19 @@ function selectCard(index: number): void {
             </button>
           </div>
           <VaporOverlay
+            v-if="build === 'standard'"
+            :mode="mode"
+            :direction="direction"
+            :density="density"
+            :opacity="opacity"
+            :speed="speed"
+            :drift="drift"
+            :blur="blur"
+            :color="color"
+            :paused="paused"
+          />
+          <VaporOverlayVapor
+            v-else
             :mode="mode"
             :direction="direction"
             :density="density"
@@ -84,11 +85,18 @@ function selectCard(index: number): void {
 
         <p class="outside">
           この行は section の外です。mode が parent のときは湯気がかかりません。
-          <template v-if="active !== null"> 選択中: {{ cards[active]?.title }} </template>
+          <template v-if="active !== null"> 選択中: {{ demoCards[active]?.title }} </template>
         </p>
       </div>
 
       <form class="controls" @submit.prevent>
+        <label>
+          <span>実装</span>
+          <select v-model="build">
+            <option value="standard">通常</option>
+            <option value="vapor">Vapor Mode</option>
+          </select>
+        </label>
         <label>
           <span>モード</span>
           <select v-model="mode">
@@ -145,7 +153,8 @@ function selectCard(index: number): void {
           </button>
         </div>
         <p class="hint">
-          クリックは湯気を通り抜けます。タブを隠すか、この領域が画面外に出ると描画は止まります。
+          クリックは湯気を通り抜けます。タブを隠すか、この領域が画面外に出ると描画は止まります。Vapor
+          Mode は同じ props の Vapor コンポーネントです。
         </p>
       </form>
     </div>
