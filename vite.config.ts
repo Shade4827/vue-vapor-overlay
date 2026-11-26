@@ -4,6 +4,7 @@ import { defineConfig, lazyPlugins } from 'vite-plus'
 import vue from '@vitejs/plugin-vue'
 
 const root = fileURLToPath(new URL('.', import.meta.url))
+const vaporBuild = process.env.VAPOR_BUILD === '1'
 
 export default defineConfig({
   fmt: {
@@ -195,16 +196,16 @@ export default defineConfig({
   plugins: lazyPlugins(() => [vue()]),
   build: {
     lib: {
-      entry: resolve(root, 'src/index.ts'),
-      name: 'VueVaporOverlay',
-      fileName: 'vue-vapor-overlay',
+      entry: resolve(root, vaporBuild ? 'src/vapor.ts' : 'src/index.ts'),
+      name: vaporBuild ? 'VueVaporOverlayVapor' : 'VueVaporOverlay',
+      fileName: vaporBuild ? 'vapor' : 'vue-vapor-overlay',
       formats: ['es'],
     },
     rollupOptions: {
-      external: ['vue'],
+      external: (id: string) => id === 'vue' || id.startsWith('vue/') || id.startsWith('@vue/'),
     },
     sourcemap: true,
-    emptyOutDir: true,
+    emptyOutDir: !vaporBuild,
     minify: true,
   },
 })

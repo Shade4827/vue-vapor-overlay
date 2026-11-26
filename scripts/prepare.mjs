@@ -7,7 +7,11 @@ const result = spawnSync('npm', ['run', 'build'], {
 })
 if (result.status === 0) process.exit(0)
 
-const committed = existsSync('dist/vue-vapor-overlay.js') && existsSync('dist/index.d.ts')
+const committed =
+  existsSync('dist/vue-vapor-overlay.js') &&
+  existsSync('dist/index.d.ts') &&
+  existsSync('dist/vapor.js') &&
+  existsSync('dist/vapor.d.ts')
 if (committed) {
   console.warn('vue-vapor-overlay: rebuild failed; using the committed dist')
   process.exit(0)
