@@ -219,7 +219,7 @@ npm run build
 npm run smoke
 ```
 
-開発ツールは Vite+（`vp`）です。`npm run dev` はサンプルカードの上に湯気を乗せたデモを開きます。右の「実装」で通常のコンポーネントと Vapor コンポーネント（`vaporInteropPlugin` 経由）を切り替えられます。`npm run dev:vapor` は `createVaporApp` だけのデモです。`npm run check` は整形・lint・型チェックです。`npm run build` は通常入口と `/vapor` の両方を出します。Node.js は 26 系（`.node-version` は 26.13.1）を使います。ビルドとデモの開発依存は Vue `3.6.0-rc.16` です。
+開発ツールは Vite+（`vp`）です。`npm run dev` はサンプルカードの上に湯気を乗せたデモを開きます。右の「実装」で通常のコンポーネントと Vapor コンポーネント（`vaporInteropPlugin` 経由）を切り替えられます。`npm run dev:vapor` は `createVaporApp` だけのデモで、色を含む同じ操作パネルがあります。`npm run check` は整形・lint・型チェックです。`npm run build` は通常入口と `/vapor` の両方を出します。Node.js は 26 系（`.node-version` は 26.13.1）を使います。ビルドとデモの開発依存は Vue `3.6.0-rc.16` です。
 
 ## English
 
@@ -314,7 +314,7 @@ The default entry is SSR-safe in Nuxt: nothing reads `window` or `document` duri
 | `zIndex`              | `number \| string`                    | `1`         | Stacking order                                |
 | `ignoreReducedMotion` | `boolean`                             | `false`     | Animate even when reduced motion is requested |
 
-Development uses Vite+ (`vp`) and Node.js 26 (`.node-version` is 26.13.1). `npm run dev` opens a playground with placeholder cards. The 「実装」 control switches between the normal component and the Vapor component through `vaporInteropPlugin`. `npm run dev:vapor` opens a `createVaporApp` playground. `npm run build` emits both entries. `npm run check` formats, lints, and typechecks. The dev dependency used to compile and run the demos is Vue `3.6.0-rc.16`.
+Development uses Vite+ (`vp`) and Node.js 26 (`.node-version` is 26.13.1). `npm run dev` opens a playground with placeholder cards. The 「実装」 control switches between the normal component and the Vapor component through `vaporInteropPlugin`. `npm run dev:vapor` opens a `createVaporApp` playground with the same controls, including color. `npm run build` emits both entries. `npm run check` formats, lints, and typechecks. The dev dependency used to compile and run the demos is Vue `3.6.0-rc.16`.
 
 ## License
 
