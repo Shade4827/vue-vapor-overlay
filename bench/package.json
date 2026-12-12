@@ -1,0 +1,17 @@
+{
+  "name": "vue-vapor-overlay-bench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node measure.mjs --build-only",
+    "measure": "node measure.mjs"
+  },
+  "dependencies": {
+    "vue": "3.6.0-rc.16"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "6.0.11",
+    "playwright": "1.66.0",
+    "vite": "6.4.6"
+  }
+}

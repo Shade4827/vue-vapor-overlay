@@ -1,0 +1,158 @@
+{
+  "a": {
+    "label": "A createApp + vue-vapor-overlay",
+    "files": [
+      {
+        "file": "entry.js",
+        "raw": 4836,
+        "gzip": 2126,
+        "brotli": 1901
+      },
+      {
+        "file": "index.html",
+        "raw": 664,
+        "gzip": 346,
+        "brotli": 223
+      },
+      {
+        "file": "overlay.js",
+        "raw": 7408,
+        "gzip": 3376,
+        "brotli": 3053
+      },
+      {
+        "file": "vue.js",
+        "raw": 64066,
+        "gzip": 25057,
+        "brotli": 22671
+      }
+    ],
+    "jsTotal": {
+      "raw": 76310,
+      "gzip": 30559,
+      "brotli": 27625
+    },
+    "overlay": {
+      "file": "overlay.js",
+      "raw": 7408,
+      "gzip": 3376,
+      "brotli": 3053
+    },
+    "vue": {
+      "file": "vue.js",
+      "raw": 64066,
+      "gzip": 25057,
+      "brotli": 22671
+    },
+    "entry": {
+      "file": "entry.js",
+      "raw": 4836,
+      "gzip": 2126,
+      "brotli": 1901
+    }
+  },
+  "b": {
+    "label": "B createVaporApp + vue-vapor-overlay/vapor",
+    "files": [
+      {
+        "file": "entry.js",
+        "raw": 4769,
+        "gzip": 2098,
+        "brotli": 1866
+      },
+      {
+        "file": "index.html",
+        "raw": 664,
+        "gzip": 346,
+        "brotli": 223
+      },
+      {
+        "file": "overlay.js",
+        "raw": 7398,
+        "gzip": 3380,
+        "brotli": 3052
+      },
+      {
+        "file": "vue.js",
+        "raw": 61866,
+        "gzip": 23441,
+        "brotli": 21389
+      }
+    ],
+    "jsTotal": {
+      "raw": 74033,
+      "gzip": 28919,
+      "brotli": 26307
+    },
+    "overlay": {
+      "file": "overlay.js",
+      "raw": 7398,
+      "gzip": 3380,
+      "brotli": 3052
+    },
+    "vue": {
+      "file": "vue.js",
+      "raw": 61866,
+      "gzip": 23441,
+      "brotli": 21389
+    },
+    "entry": {
+      "file": "entry.js",
+      "raw": 4769,
+      "gzip": 2098,
+      "brotli": 1866
+    }
+  },
+  "c": {
+    "label": "C createApp + vaporInteropPlugin + vue-vapor-overlay/vapor",
+    "files": [
+      {
+        "file": "entry.js",
+        "raw": 4858,
+        "gzip": 2137,
+        "brotli": 1912
+      },
+      {
+        "file": "index.html",
+        "raw": 664,
+        "gzip": 346,
+        "brotli": 223
+      },
+      {
+        "file": "overlay.js",
+        "raw": 7398,
+        "gzip": 3380,
+        "brotli": 3052
+      },
+      {
+        "file": "vue.js",
+        "raw": 129180,
+        "gzip": 48168,
+        "brotli": 43164
+      }
+    ],
+    "jsTotal": {
+      "raw": 141436,
+      "gzip": 53685,
+      "brotli": 48128
+    },
+    "overlay": {
+      "file": "overlay.js",
+      "raw": 7398,
+      "gzip": 3380,
+      "brotli": 3052
+    },
+    "vue": {
+      "file": "vue.js",
+      "raw": 129180,
+      "gzip": 48168,
+      "brotli": 43164
+    },
+    "entry": {
+      "file": "entry.js",
+      "raw": 4858,
+      "gzip": 2137,
+      "brotli": 1912
+    }
+  }
+}

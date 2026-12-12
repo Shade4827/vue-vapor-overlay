@@ -1,0 +1,157 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { margin: 0; background: #efeae3; color: #1c2430; font-family: sans-serif; }
+    h1 { font-size: 22px; margin: 20px 24px 4px; }
+    p { margin: 0 24px 16px; color: #5c6770; font-size: 13px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 24px 24px; }
+  </style>
+</head>
+<body>
+  <h1>VaporOverlay — VDOM / Vapor / 混合</h1>
+  <p>A = createApp + 通常 import。B = createVaporApp + /vapor。C = createApp + vaporInteropPlugin + /vapor。棒は中央値（gzip のみ実サイズ）。</p>
+  <div class="grid"><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">JS 合計 gzip</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">KiB（中央値ではなく実測サイズ）</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="137.5" width="125.3" height="94.5" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="131.5" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">29.8</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="142.5" width="125.3" height="89.5" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="136.5" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">28.2</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="65.9" width="125.3" height="166.1" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">52.4</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">1枚 マウント→初回キャンバス</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">ms・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="72.0" width="125.3" height="160.0" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="66.0" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">44.9</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="69.5" width="125.3" height="162.5" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="63.5" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">45.6</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="65.9" width="125.3" height="166.1" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">46.6</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">1枚 マウント後 JS ヒープ</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">MiB・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="76.0" width="125.3" height="156.0" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="70.0" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">1.76</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="78.3" width="125.3" height="153.7" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="72.3" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">1.74</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="65.9" width="125.3" height="166.1" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">1.88</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">1枚 逐次更新 1000 回</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">ms・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="77.3" width="125.3" height="154.7" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="71.3" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">23.3</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="131.4" width="125.3" height="100.6" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="125.4" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">15.2</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="65.9" width="125.3" height="166.1" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">25.1</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">1枚 FPS</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">frames/s・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="65.9" width="125.3" height="166.1" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">35.5</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="72.2" width="125.3" height="159.8" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="66.2" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">34.1</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="67.8" width="125.3" height="164.2" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="61.8" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">35.1</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">50枚 マウント→初回キャンバス</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">ms・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="67.9" width="125.3" height="164.1" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="61.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">1752</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="66.9" width="125.3" height="165.1" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="60.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">1763</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="65.9" width="125.3" height="166.1" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">1773</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">50枚 マウント後 JS ヒープ</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">MiB・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="78.6" width="125.3" height="153.4" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="72.6" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">2.87</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="82.1" width="125.3" height="149.9" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="76.1" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">2.80</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="65.9" width="125.3" height="166.1" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">3.11</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">50枚 逐次更新 1000 回</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">ms・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="65.9" width="125.3" height="166.1" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">442</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="119.1" width="125.3" height="112.9" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="113.1" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">301</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="68.8" width="125.3" height="163.2" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="62.8" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">435</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">50枚 FPS</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">frames/s・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="66.5" width="125.3" height="165.5" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="60.5" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">0.63</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="65.9" width="125.3" height="166.1" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">0.63</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="66.4" width="125.3" height="165.6" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="60.4" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">0.63</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div><div style="background:#f7f4ef;border:1px solid #e4ddd2;border-radius:8px;overflow:hidden"><svg xmlns="http://www.w3.org/2000/svg" width="520" height="280" viewBox="0 0 520 280">
+    <rect width="100%" height="100%" fill="#f7f4ef"/>
+    <text x="16" y="22" font-size="14" font-family="sans-serif" fill="#1c2430">1枚 同期マウント呼び出し</text>
+    <text x="16" y="276" font-size="11" font-family="sans-serif" fill="#5c6770">ms・中央値</text>
+    <line x1="56" y1="232" x2="504" y2="232" stroke="#c8c1b6"/>
+    <rect x="74.0" y="91.3" width="125.3" height="140.7" fill="#3b6ea5" rx="3"/>
+      <text x="136.7" y="85.3" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">10.2</text>
+      <text x="136.7" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">A</text>
+<rect x="217.3" y="76.6" width="125.3" height="155.4" fill="#e07a3d" rx="3"/>
+      <text x="280.0" y="70.6" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">11.2</text>
+      <text x="280.0" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">B</text>
+<rect x="360.7" y="65.9" width="125.3" height="166.1" fill="#2f9e7a" rx="3"/>
+      <text x="423.3" y="59.9" text-anchor="middle" font-size="12" font-family="sans-serif" fill="#1c2430">12.0</text>
+      <text x="423.3" y="262.0" text-anchor="middle" font-size="13" font-family="sans-serif" fill="#1c2430">C</text>
+  </svg></div></div>
+</body>
+</html>
